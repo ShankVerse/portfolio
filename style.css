@@ -1357,6 +1357,125 @@ a {
     display: none;
   }
 
+/* HACKATHON WIN + RIVALRY */
+
+.win-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--lime);
+  background: var(--panel);
+}
+
+.win-rank {
+  font: 900 34px/1 var(--display);
+  color: var(--lime);
+}
+
+.win-text {
+  display: grid;
+  gap: 5px;
+}
+
+.win-text strong {
+  font-size: 12px;
+}
+
+.win-text small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.win-arrow {
+  margin-left: auto;
+  color: var(--lime);
+}
+
+.project-card-gap {
+  margin-bottom: 24px;
+}
+
+.project-footer-wrap {
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.rivalry-art {
+  background: linear-gradient(160deg,#23291d 0%,#161a13 100%);
+  color: var(--text);
+}
+
+.hex-map {
+  position: absolute;
+  top: 58px;
+  left: 0;
+  right: 0;
+}
+
+.hex-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hex-row + .hex-row {
+  margin-top: -11px;
+}
+
+.hex-row i {
+  width: 62px;
+  height: 70px;
+  background: #3a4232;
+  clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  transition: background .6s ease;
+}
+
+.hex-row i.team-lime {
+  background: var(--lime);
+}
+
+.hex-row i.team-orange {
+  background: var(--orange);
+}
+
+.rivalry-art .art-caption {
+  color: var(--text);
+}
+
+.rivalry-art .art-caption b {
+  color: var(--lime);
+  text-shadow: none;
+}
+
+.rivalry-art .art-stamp {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+@media (max-width: 680px) {
+  .hex-map {
+    top: 48px;
+  }
+
+  .hex-row i {
+    width: 42px;
+    height: 48px;
+  }
+
+  .hex-row + .hex-row {
+    margin-top: -8px;
+  }
+}   
+
 }
 
 /* ACCESSIBILITY */
