@@ -195,6 +195,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
+    // RIVALRY TERRITORY MAP
+  const hexes = document.querySelectorAll("#hexMap i");
+
+  const teams = ["team-lime", "team-orange", ""];
+
+  hexes.forEach((hex, index) => {
+    hex.className = teams[index % teams.length];
+  });
+
+  if (
+    hexes.length &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+
+    // One territory changes hands every 1.5 seconds
+    setInterval(() => {
+
+      const hex = hexes[Math.floor(Math.random() * hexes.length)];
+
+      hex.className =
+        hex.className === "team-lime" ? "team-orange" : "team-lime";
+
+    }, 1500);
+
+  }
+
 
   // ESCAPE KEY CLOSES MOBILE MENU
   document.addEventListener("keydown", event => {
