@@ -26,11 +26,13 @@
   --border-hud: rgba(255, 130, 190, 0.3);
 }
 
-@theme inline {
-  --font-display: var(--font-chakra), var(--font-orbitron), ui-sans-serif, sans-serif;
-  --font-hud: var(--font-orbitron), var(--font-chakra), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+@layer utilities {
+  .font-mono {
+    font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  }
+  .font-sans {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
 }
 
 * {
