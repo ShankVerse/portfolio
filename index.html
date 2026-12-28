@@ -3,44 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10110f">
-  <meta name="description" content="Muppa Shashank - Aspiring Game Developer">
+  <meta name="theme-color" content="#0b0d0b">
+  <meta name="description" content="M. Shashank (ShankVerse) — Indie Game Developer focused on Unity (C#, 2D/2.5D) from Hyderabad, India. Play Flappy Fly, Prism Rush, and RIVALRY: The Campus Wars.">
+  <meta property="og:title" content="Muppa Shashank | SHANKVERSE — Indie Game Developer">
+  <meta property="og:description" content="Unity 6 & C# indie games + two full-stack web games. st.HACKATHON 2026 1st Prize winner.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shankverse.github.io/portfolio/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f169'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%230b0d0b'%3EMS%3C/text%3E%3C/svg%3E">
   <title>Muppa Shashank | SHANKVERSE</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <div class="page-noise"></div>
-  <div class="cursor-glow"></div>
+  <!-- SCROLL PROGRESS LASER -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scrollProgressBar"></span>
+  </div>
+
+  <!-- ATMOSPHERE LAYERS -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="aurora aurora-lime" aria-hidden="true"></div>
+  <div class="aurora aurora-orange" aria-hidden="true"></div>
+  <div class="aurora aurora-cyan" aria-hidden="true"></div>
+  <div class="page-noise" aria-hidden="true"></div>
+  <div class="page-scanlines" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="cursor-core" id="cursorCore" aria-hidden="true"></div>
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
 
   <!-- NAVBAR -->
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
 
-    <a class="brand" href="#home">
+    <a class="brand jelly" href="#home" data-sound="pop">
       <span class="brand-mark">MS</span>
       <span class="brand-name">SHANK<span>VERSE</span></span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+    <button class="menu-toggle jelly" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
       <span></span><span></span><span></span>
     </button>
 
-    <nav class="main-nav" id="mainNav">
-      <a href="#home" class="nav-link active">HOME</a>
-      <a href="#about" class="nav-link">ABOUT</a>
-      <a href="#projects" class="nav-link">PROJECTS</a>
-      <a href="#skills" class="nav-link">SKILLS</a>
-      <a href="#contact" class="nav-link">CONTACT</a>
+    <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+      <a href="#home" class="nav-link active jelly" data-sound="tick">HOME</a>
+      <a href="#about" class="nav-link jelly" data-sound="tick">BIO</a>
+      <a href="#projects" class="nav-link jelly" data-sound="tick">GAMES</a>
+      <a href="#skills" class="nav-link jelly" data-sound="tick">LOADOUT</a>
+      <a href="#contact" class="nav-link jelly" data-sound="tick">CONNECT</a>
     </nav>
 
-    <a class="header-cta" href="#contact">
-      LET'S CONNECT <span>↗</span>
-    </a>
+    <div class="header-actions">
+      <button class="sfx-toggle jelly" id="sfxToggle" type="button" aria-pressed="false" title="Toggle tactile gamer sound effects">
+        <span class="sfx-dot" aria-hidden="true"></span>
+        <span id="sfxLabel">SFX OFF</span>
+      </button>
+
+      <a class="header-cta jelly magnetic" href="#contact" data-sound="click">
+        LET'S CONNECT <span>↗</span>
+      </a>
+    </div>
 
   </header>
 
@@ -49,86 +75,102 @@
     <!-- HERO SECTION -->
     <section class="hero section-shell" id="home">
 
-      <div class="hero-backdrop">
-        <div class="sun-disc"></div>
-        <div class="city city-back"></div>
-        <div class="city city-front"></div>
-        <div class="road"></div>
+      <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true">
+        <div class="hero-beam"></div>
+        <div class="sun-disc" data-parallax="0.06">
+          <div class="sun-core"></div>
+        </div>
+        <div class="city city-back" data-parallax="0.03"></div>
+        <div class="city city-front" data-parallax="0.05"></div>
+        <div class="road-wrap">
+          <div class="road-grid"></div>
+          <div class="road"></div>
+        </div>
       </div>
 
       <div class="hero-content">
 
-        <p class="eyebrow">
+        <p class="eyebrow hero-in" style="--delay: 0ms">
           <span class="status-dot"></span>
-          PLAYER PROFILE
+          PLAYER 01 PROFILE
           <span class="eyebrow-line"></span>
-          INDIA
+          HYDERABAD, INDIA
         </p>
 
-        <h1 class="hero-title">
-          MUPPA<br>
-          <span>SHASHANK</span>
+        <h1 class="hero-title hero-in" style="--delay: 80ms">
+          <span class="title-line">MUPPA</span>
+          <span class="title-line title-accent">SHASHANK</span>
         </h1>
 
-        <p class="hero-subtitle">
-          ASPIRING <span>GAME DEVELOPER</span>
+        <p class="hero-subtitle hero-in" style="--delay: 160ms">
+          <span>INDIE <b>GAME DEVELOPER</b></span> <em class="mono-pill">UNITY 6 &amp; C#</em>
         </p>
 
-        <p class="hero-copy">
-          I'm a B.Tech CSE student who loves turning ideas into
-          interactive experiences. Currently learning, building
-          and exploring the world of game development.
+        <p class="hero-copy hero-in" style="--delay: 230ms">
+          2nd-year B.Tech CSE student crafting tight <strong>2D / 2.5D Unity games</strong>,
+          responsive spring-driven game feel, and cross-platform builds across WebGL, Android &amp; Windows —
+          plus two shipped full-stack web games.
         </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">
-            EXPLORE MY WORK <span>↗</span>
+        <div class="hero-actions hero-in" style="--delay: 300ms">
+          <a class="btn btn-primary jelly magnetic sheen" href="#projects" data-sound="click">
+            <span>PLAY MY GAMES</span> <i aria-hidden="true">↗</i>
           </a>
 
-          <a class="btn btn-ghost" href="#about">
-            WHO AM I? <span>↓</span>
+          <a class="btn btn-ghost jelly magnetic" href="https://flappy-fly-sooty.vercel.app" target="_blank" rel="noopener noreferrer" data-sound="click">
+            <span>LAUNCH FLAPPY FLY</span> <i aria-hidden="true">▶</i>
+          </a>
+
+          <a class="btn btn-subtle jelly" href="#about" data-sound="tick">
+            <span>CHARACTER BIO</span> <i aria-hidden="true">↓</i>
           </a>
         </div>
 
-        <div class="hero-meta">
+        <div class="hero-meta hero-in" style="--delay: 380ms">
 
-          <div>
-            <span class="meta-label">CURRENT LEVEL</span>
-            <strong>02 <small>/ STUDENT</small></strong>
+          <div class="hud-stat jelly">
+            <span class="meta-label">SHIPPED GAMES</span>
+            <strong><span class="count-up" data-count="3" data-pad="2">03</span> <small>/ LIVE</small></strong>
           </div>
 
-          <div>
-            <span class="meta-label">MAIN ENGINE</span>
-            <strong>UNITY</strong>
+          <div class="hud-stat jelly">
+            <span class="meta-label">HACKATHON</span>
+            <strong class="accent-lime">1ST <small>PRIZE</small></strong>
           </div>
 
-          <div>
-            <span class="meta-label">LOCATION</span>
-            <strong>HYDERABAD, IN</strong>
+          <div class="hud-stat jelly">
+            <span class="meta-label">PRIMARY CRAFT</span>
+            <strong>UNITY 6 <small>/ C#</small></strong>
+          </div>
+
+          <div class="hud-stat jelly">
+            <span class="meta-label">LEVEL</span>
+            <strong>02 <small>/ CSE</small></strong>
           </div>
 
         </div>
 
       </div>
 
-      <div class="hero-side-note">BUILD · PLAY · REPEAT</div>
+      <div class="hero-side-note" aria-hidden="true">BUILD · PLAY · SHIP · REPEAT</div>
 
-      <div class="scroll-cue">
-        <span></span> SCROLL TO EXPLORE
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-line"><i></i></span> SCROLL TO EXPLORE
       </div>
 
     </section>
 
-    <!-- MOVING TEXT -->
-    <section class="ticker">
-      <div class="ticker-track">
-        GAME DEVELOPMENT ✳ UNITY & C# ✳ CREATIVE CODING ✳
-        INTERACTIVE WORLDS ✳ GAME DEVELOPMENT ✳ UNITY & C# ✳
-        CREATIVE CODING ✳ INTERACTIVE WORLDS ✳
-      </div>
-    </section>
+    <!-- MOVING TICKER -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <section class="ticker">
+        <div class="ticker-track">
+          <span>INDIE GAME DEV ✳ UNITY 6 &amp; C# ✳ 2D / 2.5D GAMEPLAY ✳ WEBGL · ANDROID · WINDOWS ✳ ST.HACKATHON 2026 WINNER ✳ SHANK GAMER ✳ SPRING &amp; GAME FEEL ✳</span>
+          <span>INDIE GAME DEV ✳ UNITY 6 &amp; C# ✳ 2D / 2.5D GAMEPLAY ✳ WEBGL · ANDROID · WINDOWS ✳ ST.HACKATHON 2026 WINNER ✳ SHANK GAMER ✳ SPRING &amp; GAME FEEL ✳</span>
+        </div>
+      </section>
+    </div>
 
-    <!-- ABOUT -->
+    <!-- ABOUT / CHARACTER BIO -->
     <section class="about section-shell section-pad" id="about">
 
       <div class="section-heading reveal">
@@ -138,81 +180,85 @@
 
       <div class="about-grid">
 
-        <div class="avatar-panel reveal" data-tilt>
+        <div class="avatar-panel spotlight-card reveal jelly-card" data-tilt data-max-tilt="9">
 
-          <div class="avatar-scan"></div>
-          <div class="avatar-ring ring-one"></div>
-          <div class="avatar-ring ring-two"></div>
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="avatar-scan" aria-hidden="true"></div>
+          <div class="avatar-ring ring-one" aria-hidden="true"></div>
+          <div class="avatar-ring ring-two" aria-hidden="true"></div>
+          <div class="avatar-ring ring-three" aria-hidden="true"></div>
 
           <div class="avatar-initials">MS</div>
+          <div class="avatar-handle mono-pill">@SHANKVERSE</div>
 
           <div class="avatar-tag">
-            PLAYER 01
-            <span>● ONLINE</span>
+            <span>PLAYER 01</span>
+            <span class="online-badge"><i aria-hidden="true"></i> READY</span>
           </div>
 
-          <div class="avatar-corner corner-a"></div>
-          <div class="avatar-corner corner-b"></div>
+          <div class="avatar-corner corner-a" aria-hidden="true"></div>
+          <div class="avatar-corner corner-b" aria-hidden="true"></div>
+          <div class="avatar-corner corner-c" aria-hidden="true"></div>
+          <div class="avatar-corner corner-d" aria-hidden="true"></div>
 
         </div>
 
         <div class="about-copy reveal">
 
           <p class="lead">
-            Hey! I'm <strong>Muppa Shashank</strong> —
-            a second-year Computer Science Engineering student
-            at BVRIT Narsapur, Hyderabad.
+            Hey! I'm <strong>M. Shashank</strong> (<strong>ShankVerse</strong>) —
+            an indie game developer and 2nd-year B.Tech CSE student at
+            <strong>BVRIT Narsapur, Hyderabad</strong>.
           </p>
 
           <p>
-            I'm interested in game development and enjoy learning
-            how code, design and gameplay come together.
-            I've built a Flappy Fly game using C# and Unity 6, 
-            and won 1st prize at st.HACKATHON 2026 with RIVALRY,
-            a campus war game made in a team of two.
+            My primary craft is building tactile, responsive <strong>2D / 2.5D games in Unity 6 &amp; C#</strong>
+            — obsessing over physics feel, juicy spring UI, procedural sound, and automated
+            cross-platform CI/CD builds to WebGL, Android, and Windows.
           </p>
 
           <p>
-            This portfolio is my digital player profile:
-            a place to share what I've made, what I'm learning
-            and what I want to build next.
+            Outside Unity, I run the <strong>Shank Gamer</strong> YouTube gaming channel,
+            explore <strong>Godot</strong>, and have shipped two full-stack web games —
+            including <strong>RIVALRY</strong>, which won 1st Prize at st.HACKATHON 2026 in 12 hours.
           </p>
 
-          <a class="win-banner" href="#rivalry">
+          <a class="win-banner spotlight-card jelly sheen" href="#rivalry" data-sound="pop">
+            <div class="card-spotlight" aria-hidden="true"></div>
             <span class="win-rank">1ST</span>
             <span class="win-text">
               <strong>WINNER · st.HACKATHON 2026</strong>
-              <small>Student Tribe, Hyderabad · Built RIVALRY in 12 hours</small>
+              <small>Student Tribe, Hyderabad · Built RIVALRY in 12 hours (team of 2)</small>
             </span>
-            <span class="win-arrow">↓</span>
+            <span class="win-arrow" aria-hidden="true">↓</span>
           </a>
 
           <div class="info-grid">
 
-            <div>
+            <div class="info-chip jelly">
+              <span>CLASS</span>
+              <strong>Indie Game Dev</strong>
+            </div>
+
+            <div class="info-chip jelly">
+              <span>MAIN ENGINE</span>
+              <strong>Unity 6 · C#</strong>
+            </div>
+
+            <div class="info-chip jelly">
               <span>EDUCATION</span>
-              <strong>B.Tech · CSE</strong>
+              <strong>B.Tech CSE (2nd Yr)</strong>
             </div>
 
-            <div>
-              <span>COLLEGE</span>
-              <strong>BVRIT Narsapur</strong>
-            </div>
-
-            <div>
-              <span>YEAR</span>
-              <strong>2nd Year</strong>
-            </div>
-
-            <div>
-              <span>FOCUS</span>
-              <strong>Game Development</strong>
+            <div class="info-chip jelly">
+              <span>CREATOR</span>
+              <strong>Shank Gamer (YT)</strong>
             </div>
 
           </div>
 
-          <a class="text-link" href="https://github.com/ShankVerse" target="_blank" rel="noopener noreferrer">
-            VIEW MY GITHUB <span>↗</span>
+          <a class="text-link jelly" href="https://github.com/ShankVerse" target="_blank" rel="noopener noreferrer" data-sound="click">
+            VIEW GITHUB PROFILE <span>↗</span>
           </a>
 
         </div>
@@ -221,39 +267,267 @@
 
     </section>
 
-    <!-- PROJECTS -->
+    <!-- PROJECTS / MISSION LOG -->
     <section class="projects section-shell section-pad" id="projects">
 
-      <div class="section-heading reveal">
-        <p class="eyebrow">02 / MISSION LOG</p>
-        <h2>SELECTED <span>PROJECTS.</span></h2>
-        <p class="section-intro">
-          A look at what I've built so far.
-          More missions are in development.
-        </p>
+      <div class="projects-head reveal">
+        <div class="section-heading">
+          <p class="eyebrow">02 / MISSION LOG</p>
+          <h2>PLAYABLE <span>GAMES.</span></h2>
+          <p class="section-intro">
+            Every playable build currently shipped on GitHub — clearly split between my primary
+            <strong>Unity (C#)</strong> craft and my <strong>two full-stack web games</strong>.
+          </p>
+        </div>
+
+        <!-- SPRING-GLIDE FILTER BAR -->
+        <div class="filter-bar" role="tablist" aria-label="Filter games by category">
+          <span class="filter-thumb" id="filterThumb" aria-hidden="true"></span>
+          <button class="filter-btn active jelly" type="button" role="tab" aria-selected="true" data-filter="all" data-sound="tick">
+            ALL <small>03</small>
+          </button>
+          <button class="filter-btn jelly" type="button" role="tab" aria-selected="false" data-filter="unity" data-sound="tick">
+            UNITY · C# <small>01</small>
+          </button>
+          <button class="filter-btn jelly" type="button" role="tab" aria-selected="false" data-filter="web" data-sound="tick">
+            FULL-STACK WEB <small>02</small>
+          </button>
+        </div>
       </div>
 
-            <!-- RIVALRY -->
-      <article class="project-card project-card-gap reveal" id="rivalry" data-tilt>
+      <!-- CATEGORY LABEL: UNITY -->
+      <div class="category-bar reveal" data-category-header="unity">
+        <span class="cat-badge cat-unity">● UNITY GAMES (C#) — PRIMARY CRAFT</span>
+        <span class="cat-line" aria-hidden="true"></span>
+      </div>
 
-        <div class="project-art rivalry-art">
+      <!-- MISSION 01: FLAPPY FLY (UNITY 6) -->
+      <article class="project-card featured-card spotlight-card reveal" id="flappy-fly" data-category="unity" data-tilt data-max-tilt="5">
+        <div class="card-spotlight" aria-hidden="true"></div>
+
+        <div class="project-art flappy-art" data-interactive="flappy" title="Click to flap!">
+
+          <div class="sky-cycle" aria-hidden="true"></div>
+          <div class="art-glare" aria-hidden="true"></div>
 
           <div class="project-art-top">
-            <span>MISSION 002</span>
-            <span>st.HACKATHON 2026</span>
+            <span>MISSION 001 · UNITY 6</span>
+            <span class="live-chip">● v2.1.1 LIVE</span>
           </div>
 
-          <div class="hex-map" id="hexMap" aria-hidden="true">
-            <div class="hex-row"><i></i><i></i><i></i></div>
-            <div class="hex-row"><i></i><i></i><i></i><i></i></div>
-            <div class="hex-row"><i></i><i></i><i></i></div>
+          <div class="pixel-cloud cloud-one" aria-hidden="true"></div>
+          <div class="pixel-cloud cloud-two" aria-hidden="true"></div>
+
+          <div class="pixel-pipe pipe-one" aria-hidden="true"></div>
+          <div class="pixel-pipe pipe-two" aria-hidden="true"></div>
+
+          <div class="pixel-bird" id="demoBird" aria-hidden="true">
+            <span class="bird-eye"></span>
+            <i class="bird-wing"></i>
           </div>
+
+          <div class="pixel-ground" aria-hidden="true"></div>
+
+          <div class="art-hint">CLICK TO FLAP</div>
 
           <div class="art-caption">
-            CAMPUS<br><b>WARS</b>
+            FLAPPY<br><b>FLY</b>
           </div>
 
           <div class="art-stamp">
+            SKY<br>EDITION
+          </div>
+
+        </div>
+
+        <div class="project-details">
+
+          <div class="project-kicker">
+            <span class="kicker-pill pill-lime">UNITY 6 · C#</span>
+            <span>2D ARCADE FLYER</span>
+          </div>
+
+          <h3>FLAPPY FLY — SKY EDITION</h3>
+
+          <p>
+            A 2D endless arcade flyer built in <strong>Unity 6 (6000.6.12f1)</strong> with C#.
+            Features a multi-layer <strong>Liquid Glass UI</strong>, underdamped spring animations,
+            dynamic <strong>Morning → Sunset → Twilight → Dawn</strong> parallax skies, procedural
+            audio &amp; particle juice, responsive landscape scaling, and automated GameCI builds
+            shipping <strong>WebGL, Android APK, and Windows PC</strong>.
+          </p>
+
+          <div class="tag-list">
+            <span class="jelly">UNITY 6</span>
+            <span class="jelly">C#</span>
+            <span class="jelly">WEBGL</span>
+            <span class="jelly">ANDROID APK</span>
+            <span class="jelly">WINDOWS PC</span>
+            <span class="jelly">GAMECI</span>
+          </div>
+
+          <div class="project-footer">
+            <span class="project-status">
+              <i aria-hidden="true"></i> LIVE · v2.1.1
+            </span>
+
+            <div class="project-links">
+              <a href="https://flappy-fly-sooty.vercel.app" target="_blank" rel="noopener noreferrer" class="action-pill action-primary jelly sheen" data-sound="click">
+                PLAY WEBGL <span>↗</span>
+              </a>
+              <a href="https://github.com/ShankVerse/FLAPPY_FLY-game/releases/latest/download/FlappyBird.apk" target="_blank" rel="noopener noreferrer" class="action-pill jelly" data-sound="tick">
+                APK <span>↓</span>
+              </a>
+              <a href="https://github.com/ShankVerse/FLAPPY_FLY-game/releases/latest/download/FlappyBird-Windows.zip" target="_blank" rel="noopener noreferrer" class="action-pill jelly" data-sound="tick">
+                WINDOWS <span>↓</span>
+              </a>
+              <a href="https://github.com/ShankVerse/FLAPPY_FLY-game" target="_blank" rel="noopener noreferrer" class="text-link jelly" data-sound="tick">
+                SOURCE <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- CATEGORY LABEL: FULL-STACK WEB GAMES -->
+      <div class="category-bar reveal" data-category-header="web">
+        <span class="cat-badge cat-web">● FULL-STACK WEB GAMES (2 PROJECTS)</span>
+        <span class="cat-line" aria-hidden="true"></span>
+      </div>
+
+      <!-- MISSION 02: PRISM RUSH (FULL-STACK WEB GAME) -->
+      <article class="project-card prism-card spotlight-card reveal" id="prism-rush" data-category="web" data-tilt data-max-tilt="5">
+        <div class="card-spotlight" aria-hidden="true"></div>
+
+        <div class="project-art prism-art">
+
+          <div class="art-glare" aria-hidden="true"></div>
+          <div class="prism-aurora" aria-hidden="true"></div>
+
+          <div class="project-art-top light-top">
+            <span>MISSION 002 · FULL-STACK</span>
+            <span class="live-chip chip-cyan">● v2.0.0 LIVE</span>
+          </div>
+
+          <div class="mini-prism-grid" id="miniPrismGrid" aria-label="Interactive Prism Rush preview grid">
+            <button type="button" class="prism-cell" aria-label="Prism tile"></button>
+            <button type="button" class="prism-cell active-blue" aria-label="Blue prism tile"><i class="gem gem-diamond"></i></button>
+            <button type="button" class="prism-cell" aria-label="Prism tile"></button>
+            <button type="button" class="prism-cell" aria-label="Prism tile"></button>
+            <button type="button" class="prism-cell" aria-label="Prism tile"></button>
+            <button type="button" class="prism-cell" aria-label="Prism tile"></button>
+            <button type="button" class="prism-cell active-gold" aria-label="Gold prism tile"><i class="gem gem-star"></i></button>
+            <button type="button" class="prism-cell" aria-label="Prism tile"></button>
+            <button type="button" class="prism-cell" aria-label="Prism tile"></button>
+            <button type="button" class="prism-cell active-violet" aria-label="Nova prism tile"><i class="gem gem-nova"></i></button>
+            <button type="button" class="prism-cell" aria-label="Prism tile"></button>
+            <button type="button" class="prism-cell" aria-label="Prism tile"></button>
+          </div>
+
+          <div class="prism-score-pill" id="prismScorePill">TAP PRISMS · <b>0</b></div>
+
+          <div class="art-caption light-caption">
+            PRISM<br><b>RUSH</b>
+          </div>
+
+          <div class="art-stamp stamp-cyan">
+            7<br>MODES
+          </div>
+
+        </div>
+
+        <div class="project-details">
+
+          <div class="project-kicker">
+            <span class="kicker-pill pill-cyan">FULL-STACK WEB GAME</span>
+            <span>REACT · VITE · EXPRESS · SQLITE</span>
+          </div>
+
+          <h3>PRISM RUSH</h3>
+
+          <p>
+            A full-stack Liquid Glass reflex &amp; combo arcade game powered by
+            <strong>React 19, Vite, Express 5, SQLite (<code>node:sqlite</code>)</strong>, and Vercel.
+            Includes <strong>7 game modes</strong> (Blitz, Survival, Daily Seed, One Life, Puzzle Rush,
+            Rhythm Rush &amp; Adaptive Practice), precision timing rings, procedural Web Audio,
+            Google Sign-In, rival duels, leaderboards, and PWA / Windows Electron / Android Capacitor builds.
+          </p>
+
+          <div class="tag-list">
+            <span class="jelly">REACT 19</span>
+            <span class="jelly">VITE</span>
+            <span class="jelly">EXPRESS 5</span>
+            <span class="jelly">SQLITE</span>
+            <span class="jelly">VERCEL</span>
+            <span class="jelly">PWA / EXE / APK</span>
+          </div>
+
+          <div class="project-footer">
+            <span class="project-status status-cyan">
+              <i aria-hidden="true"></i> LIVE · v2.0.0
+            </span>
+
+            <div class="project-links">
+              <a href="https://prism-rush-alpha.vercel.app" target="_blank" rel="noopener noreferrer" class="action-pill action-cyan jelly sheen" data-sound="click">
+                PLAY LIVE <span>↗</span>
+              </a>
+              <a href="https://github.com/ShankVerse/prism-rush/releases/latest/download/Prism-Rush-Portable.exe" target="_blank" rel="noopener noreferrer" class="action-pill jelly" data-sound="tick">
+                WIN .EXE <span>↓</span>
+              </a>
+              <a href="https://github.com/ShankVerse/prism-rush/releases/latest/download/Prism-Rush-Android.apk" target="_blank" rel="noopener noreferrer" class="action-pill jelly" data-sound="tick">
+                APK <span>↓</span>
+              </a>
+              <a href="https://github.com/ShankVerse/prism-rush" target="_blank" rel="noopener noreferrer" class="text-link jelly" data-sound="tick">
+                SOURCE <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- MISSION 03: RIVALRY (FULL-STACK WEB GAME · HACKATHON WINNER) -->
+      <article class="project-card rivalry-card spotlight-card reveal" id="rivalry" data-category="web" data-tilt data-max-tilt="5">
+        <div class="card-spotlight" aria-hidden="true"></div>
+
+        <div class="project-art rivalry-art">
+
+          <div class="art-glare" aria-hidden="true"></div>
+
+          <div class="project-art-top light-top">
+            <span>MISSION 003 · FULL-STACK</span>
+            <span class="live-chip chip-orange">🏆 1ST PRIZE</span>
+          </div>
+
+          <div class="hex-map" id="hexMap" aria-label="Interactive RIVALRY hex territory map">
+            <div class="hex-row">
+              <button type="button" aria-label="Capture territory"></button>
+              <button type="button" aria-label="Capture territory"></button>
+              <button type="button" aria-label="Capture territory"></button>
+            </div>
+            <div class="hex-row">
+              <button type="button" aria-label="Capture territory"></button>
+              <button type="button" aria-label="Capture territory"></button>
+              <button type="button" aria-label="Capture territory"></button>
+              <button type="button" aria-label="Capture territory"></button>
+            </div>
+            <div class="hex-row">
+              <button type="button" aria-label="Capture territory"></button>
+              <button type="button" aria-label="Capture territory"></button>
+              <button type="button" aria-label="Capture territory"></button>
+            </div>
+          </div>
+
+          <div class="art-hint dark-hint">TAP HEX TO CAPTURE</div>
+
+          <div class="art-caption light-caption">
+            CAMPUS<br><b>WARS</b>
+          </div>
+
+          <div class="art-stamp stamp-orange">
             1ST<br>PRIZE
           </div>
 
@@ -262,145 +536,69 @@
         <div class="project-details">
 
           <div class="project-kicker">
-            02 — HACKATHON WINNER
+            <span class="kicker-pill pill-orange">FULL-STACK WEB GAME · HACKATHON WINNER</span>
+            <span>st.HACKATHON 2026</span>
           </div>
 
-          <h3>RIVALRY</h3>
+          <h3>RIVALRY: THE CAMPUS WARS</h3>
 
           <p>
-            A web game where colleges fight for territory on a shared campus map.
-            Win quick skill battles to capture ground, and take it back with the
-            Revenge Protocol when you lose it. I worked on the game feel and rewards;
-            my teammate Bhavya Sri built the platform.
+            <strong>1st Prize winning project</strong> at Student Tribe's <strong>st.HACKATHON 2026</strong> (Hyderabad).
+            Colleges battle for territory across a shared hex map with 8 quick skill minigames,
+            the <strong>Revenge Protocol</strong>, live Socket.IO duels, and squads.
+            Built in a team of two with <a class="inline-link" href="https://github.com/bhavya1101-cse" target="_blank" rel="noopener noreferrer">Bhavya Sri</a> —
+            I focused on game feel, juice &amp; reward loops while Bhavya built the platform.
           </p>
 
           <div class="tag-list">
-            <span>REACT</span>
-            <span>SOCKET.IO</span>
-            <span>GAME DESIGN</span>
+            <span class="jelly">REACT</span>
+            <span class="jelly">VITE</span>
+            <span class="jelly">TAILWIND CSS</span>
+            <span class="jelly">SOCKET.IO</span>
+            <span class="jelly">VERCEL + RENDER</span>
           </div>
 
-          <div class="project-footer project-footer-wrap">
-
-            <span class="project-status">
-              <i></i> LIVE
+          <div class="project-footer">
+            <span class="project-status status-orange">
+              <i aria-hidden="true"></i> 1ST PRIZE · LIVE
             </span>
 
             <div class="project-links">
-              <a href="https://rivalry-campus-wars-hqng.vercel.app" target="_blank" rel="noopener noreferrer" class="text-link">
+              <a href="https://rivalry-campus-wars-hqng.vercel.app" target="_blank" rel="noopener noreferrer" class="action-pill action-orange jelly sheen" data-sound="click">
                 PLAY NOW <span>↗</span>
               </a>
-
-              <a href="https://github.com/bhavya1101-cse/rivalry-campus-wars" target="_blank" rel="noopener noreferrer" class="text-link">
-                SOURCE CODE <span>↗</span>
+              <a href="https://github.com/ShankVerse/rivalry-campus-wars" target="_blank" rel="noopener noreferrer" class="text-link jelly" data-sound="tick">
+                SOURCE <span>↗</span>
+              </a>
+              <a href="https://github.com/bhavya1101-cse/rivalry-campus-wars" target="_blank" rel="noopener noreferrer" class="text-link jelly" data-sound="tick">
+                UPSTREAM <span>↗</span>
               </a>
             </div>
-
           </div>
 
         </div>
 
       </article>
 
-      <article class="project-card reveal" data-tilt>
-
-        <div class="project-art flappy-art">
-
-          <div class="project-art-top">
-            <span>MISSION 001</span>
-            <span>SKY EDITION · LATEST</span>
-          </div>
-
-          <div class="pixel-cloud cloud-one"></div>
-          <div class="pixel-cloud cloud-two"></div>
-
-          <div class="pixel-pipe pipe-one"></div>
-          <div class="pixel-pipe pipe-two"></div>
-
-          <div class="pixel-bird">
-            <span></span>
-          </div>
-
-          <div class="pixel-ground"></div>
-
-          <div class="art-caption">
-            FLAPPY<br><b>FLY</b>
-          </div>
-
-          <div class="art-stamp">
-            UNITY 6<br>PROJECT
-          </div>
-
-        </div>
-
-        <div class="project-details">
-
-          <div class="project-kicker">
-            01 — GAME DEVELOPMENT
-          </div>
-
-          <h3>FLAPPY FLY (WEB, WINDOWS & ANDROID)</h3>
-
-          <p>
-            A handcrafted 2D endless arcade flyer built from scratch in Unity 6 and C#.
-            Features custom 2D rigidbody flap physics, procedural obstacle spawning,
-            persistent high-score tracking, and cross-platform builds for Windows PC and Android.
-          </p>
-
-          <div class="tag-list">
-            <span>C#</span>
-            <span>UNITY 6</span>
-            <span>2D PHYSICS</span>
-            <span>ANDROID & PC</span>
-          </div>
-
-          <div class="project-footer" style="gap: 1rem; flex-wrap: wrap;">
-
-            <span class="project-status">
-              <i></i> PLAYABLE LIVE
-            </span>
-
-            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-              <a href="https://flappy-fly-sooty.vercel.app" target="_blank" rel="noopener noreferrer" class="text-link">
-                PLAY ONLINE <span>↗</span>
-              </a>
-
-              <a href="https://github.com/ShankVerse/FLAPPY_FLY-game/releases/latest" target="_blank" rel="noopener noreferrer" class="text-link">
-                DOWNLOAD GAME <span>↗</span>
-              </a>
-
-              <a href="https://github.com/ShankVerse/FLAPPY_FLY-game" target="_blank" rel="noopener noreferrer" class="text-link">
-                SOURCE CODE <span>↗</span>
-              </a>
-            </div>
-
-          </div>
-
-        </div>
-
-      </article>
-
-      <div class="coming-soon reveal">
-
-        <span class="coming-icon">＋</span>
-
+      <!-- NEXT MISSION -->
+      <div class="coming-soon spotlight-card reveal jelly-card">
+        <div class="card-spotlight" aria-hidden="true"></div>
+        <span class="coming-icon jelly" aria-hidden="true">＋</span>
         <div>
-          <strong> A new game is in development. Check back soon.</strong>
+          <strong>NEXT MISSION IN DEVELOPMENT</strong>
           <p>
-            Your next game project can appear here.
-            Add its title, screenshot, tech stack and project link.
+            New 2D / 2.5D Unity prototypes &amp; Godot experiments are cooking locally — once shipped
+            with a playable build on GitHub, it unlocks right here.
           </p>
         </div>
-
-        <span class="loading-bars">
+        <span class="loading-bars" aria-hidden="true">
           <i></i><i></i><i></i><i></i><i></i>
         </span>
-
       </div>
 
     </section>
 
-    <!-- SKILLS -->
+    <!-- SKILLS / LOADOUT -->
     <section class="skills section-shell section-pad" id="skills">
 
       <div class="section-heading reveal">
@@ -411,71 +609,65 @@
       <div class="skills-layout">
 
         <div class="skills-intro reveal">
-
-          <p class="lead">My current toolkit.</p>
-
+          <p class="lead">My current dev loadout.</p>
           <p>
-            These are the technologies I'm learning and using
-            as I grow as a developer. Skill levels are
-            intentionally not rated — I'm focused on steady progress.
+            Focused first on <strong>Unity &amp; C#</strong> game development, backed by
+            solid CS fundamentals, modern web tooling, and automated GitHub Actions shipping.
           </p>
-
-          <div class="loadout-note">
-            ✳ ALWAYS LEARNING. ALWAYS BUILDING.
+          <div class="loadout-note jelly">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            ALWAYS BUILDING · ALWAYS SHIPPING
           </div>
-
         </div>
 
         <div class="skill-list reveal">
 
-          <div class="skill-row">
+          <div class="skill-row spotlight-card jelly" data-sound="tick">
+            <div class="card-spotlight" aria-hidden="true"></div>
             <span class="skill-index">01</span>
-            <div class="skill-name">
-              <strong>HTML</strong>
-              <small>WEB STRUCTURE</small>
-            </div>
-            <span class="skill-type">WEB</span>
-            <span class="skill-arrow">↗</span>
+            <div class="skill-name"><strong>UNITY 6</strong><small>2D / 2.5D · PHYSICS · WEBGL · ANDROID</small></div>
+            <span class="skill-type type-lime">ENGINE</span>
+            <span class="skill-arrow" aria-hidden="true">↗</span>
           </div>
 
-          <div class="skill-row">
+          <div class="skill-row spotlight-card jelly" data-sound="tick">
+            <div class="card-spotlight" aria-hidden="true"></div>
             <span class="skill-index">02</span>
-            <div class="skill-name">
-              <strong>CSS</strong>
-              <small>STYLING & LAYOUT</small>
-            </div>
-            <span class="skill-type">WEB</span>
-            <span class="skill-arrow">↗</span>
+            <div class="skill-name"><strong>C#</strong><small>GAMEPLAY SYSTEMS · UI · COROUTINES</small></div>
+            <span class="skill-type type-lime">CORE</span>
+            <span class="skill-arrow" aria-hidden="true">↗</span>
           </div>
 
-          <div class="skill-row">
+          <div class="skill-row spotlight-card jelly" data-sound="tick">
+            <div class="card-spotlight" aria-hidden="true"></div>
             <span class="skill-index">03</span>
-            <div class="skill-name">
-              <strong>JAVASCRIPT</strong>
-              <small>INTERACTIVITY</small>
-            </div>
-            <span class="skill-type">WEB</span>
-            <span class="skill-arrow">↗</span>
+            <div class="skill-name"><strong>GODOT</strong><small>EXPLORING LIGHTWEIGHT 2D PIPELINES</small></div>
+            <span class="skill-type type-cyan">EXPLORING</span>
+            <span class="skill-arrow" aria-hidden="true">↗</span>
           </div>
 
-          <div class="skill-row">
+          <div class="skill-row spotlight-card jelly" data-sound="tick">
+            <div class="card-spotlight" aria-hidden="true"></div>
             <span class="skill-index">04</span>
-            <div class="skill-name">
-              <strong>C#</strong>
-              <small>PROGRAMMING</small>
-            </div>
+            <div class="skill-name"><strong>PYTHON · C++ · JAVA</strong><small>PROBLEM SOLVING &amp; CS FOUNDATIONS</small></div>
             <span class="skill-type">CODE</span>
-            <span class="skill-arrow">↗</span>
+            <span class="skill-arrow" aria-hidden="true">↗</span>
           </div>
 
-          <div class="skill-row">
+          <div class="skill-row spotlight-card jelly" data-sound="tick">
+            <div class="card-spotlight" aria-hidden="true"></div>
             <span class="skill-index">05</span>
-            <div class="skill-name">
-              <strong>UNITY</strong>
-              <small>GAME ENGINE</small>
-            </div>
-            <span class="skill-type">GAMES</span>
-            <span class="skill-arrow">↗</span>
+            <div class="skill-name"><strong>REACT · VITE · TAILWIND CSS</strong><small>INTERACTIVE UI &amp; FULL-STACK WEB GAMES</small></div>
+            <span class="skill-type type-orange">WEB</span>
+            <span class="skill-arrow" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="skill-row spotlight-card jelly" data-sound="tick">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <span class="skill-index">06</span>
+            <div class="skill-name"><strong>GIT &amp; GITHUB ACTIONS</strong><small>CI/CD BUILDS (GAMECI, APK, EXE, WEBGL)</small></div>
+            <span class="skill-type">OPS</span>
+            <span class="skill-arrow" aria-hidden="true">↗</span>
           </div>
 
         </div>
@@ -484,49 +676,59 @@
 
     </section>
 
-    <!-- CONTACT -->
+    <!-- CONTACT / OPEN WORLD -->
     <section class="contact section-shell section-pad" id="contact">
 
-      <div class="contact-panel reveal">
-
-        <div class="contact-bg-mark">GG</div>
+      <div class="contact-panel spotlight-card reveal">
+        <div class="card-spotlight" aria-hidden="true"></div>
+        <div class="contact-bg-mark" aria-hidden="true">GG</div>
 
         <p class="eyebrow">04 / OPEN WORLD CONNECTION</p>
 
         <h2>
-          HAVE A PROJECT<br>
-          IN <span>MIND?</span>
+          GOT A GAME<br>
+          IDEA OR <span>COLLAB?</span>
         </h2>
 
         <p class="contact-copy">
-          I'm open to connecting with fellow developers,
-          learning from new people and exploring hackathon opportunities.
+          Always down to connect with fellow indie devs, game-jam squads,
+          hackathon teammates, and studios building fun interactive worlds.
         </p>
 
-        <a class="btn btn-primary contact-button" href="mailto:shankgamer999@gmail.com">
-          START A CONVERSATION <span>↗</span>
+        <a class="btn btn-primary contact-button jelly magnetic sheen" href="mailto:shankgamer999@gmail.com" data-sound="pop">
+          <span>START A CONVERSATION</span> <i aria-hidden="true">↗</i>
         </a>
 
       </div>
 
       <div class="contact-links">
 
-        <a href="mailto:shankgamer999@gmail.com">
+        <a class="spotlight-card jelly" href="mailto:shankgamer999@gmail.com" data-sound="tick">
+          <div class="card-spotlight" aria-hidden="true"></div>
           <span>EMAIL</span>
           <strong>shankgamer999@gmail.com</strong>
-          <b>↗</b>
+          <b aria-hidden="true">↗</b>
         </a>
 
-        <a href="https://github.com/ShankVerse" target="_blank" rel="noopener noreferrer">
+        <a class="spotlight-card jelly" href="https://github.com/ShankVerse" target="_blank" rel="noopener noreferrer" data-sound="tick">
+          <div class="card-spotlight" aria-hidden="true"></div>
           <span>GITHUB</span>
           <strong>github.com/ShankVerse</strong>
-          <b>↗</b>
+          <b aria-hidden="true">↗</b>
         </a>
 
-        <a href="https://www.linkedin.com/in/muppa-shashank-b93238436/" target="_blank" rel="noopener noreferrer">
+        <a class="spotlight-card jelly" href="https://www.linkedin.com/in/muppa-shashank-b93238436/" target="_blank" rel="noopener noreferrer" data-sound="tick">
+          <div class="card-spotlight" aria-hidden="true"></div>
           <span>LINKEDIN</span>
           <strong>Connect with me</strong>
-          <b>↗</b>
+          <b aria-hidden="true">↗</b>
+        </a>
+
+        <a class="spotlight-card jelly" href="https://flappy-fly-sooty.vercel.app" target="_blank" rel="noopener noreferrer" data-sound="tick">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <span>LIVE WEBGL</span>
+          <strong>Play Flappy Fly</strong>
+          <b aria-hidden="true">↗</b>
         </a>
 
       </div>
@@ -538,16 +740,16 @@
   <!-- FOOTER -->
   <footer class="site-footer">
 
-    <a class="brand" href="#home">
+    <a class="brand jelly" href="#home" data-sound="pop">
       <span class="brand-mark">MS</span>
       <span class="brand-name">SHANK<span>VERSE</span></span>
     </a>
 
-    <p>DESIGNED & BUILT BY MUPPA SHASHANK</p>
+    <p>DESIGNED &amp; BUILT BY M. SHASHANK · SHANK GAMER</p>
 
-    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+    <a href="#home" class="back-top jelly" data-sound="tick">BACK TO TOP ↑</a>
 
-    <small>© <span id="year"></span> · ALL RIGHTS RESERVED</small>
+    <small>© <span id="year"></span> · SHANKVERSE · HYDERABAD, IN</small>
 
   </footer>
 
