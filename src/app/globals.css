@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #070a12;
+  --panel-slate: rgba(18, 26, 42, 0.36);
+  --panel-solid: rgba(16, 22, 36, 0.58);
+  --accent-primary: #38e8ff;
+  --accent-amber: #ffc44d;
+  --accent-magenta: #ff4fa3;
+  --accent-primary-soft: rgba(56, 232, 255, 0.14);
+  --accent-primary-glow: rgba(56, 232, 255, 0.3);
+  --border-hud: rgba(255, 255, 255, 0.14);
+  --border-rim: rgba(255, 255, 255, 0.26);
+  --text-main: #f4f7ff;
+  --text-muted: #a6b4cc;
+  --text-dim: #73829c;
+}
+
+/* Secret Konami Code Overdrive Palette Shift */
+[data-overdrive="true"] {
+  --accent-primary: #ff4fa3;
+  --accent-amber: #38e8ff;
+  --accent-magenta: #ffe047;
+  --accent-primary-soft: rgba(255, 79, 163, 0.18);
+  --accent-primary-glow: rgba(255, 79, 163, 0.42);
+  --border-hud: rgba(255, 130, 190, 0.3);
+}
+
+@theme inline {
+  --font-display: var(--font-chakra), var(--font-orbitron), ui-sans-serif, sans-serif;
+  --font-hud: var(--font-orbitron), var(--font-chakra), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-main);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent-primary);
+  color: #070a12;
+}
+
+/* Soft iOS 26 Liquid Glass Surfaces (replacing sharp polygon clips) */
+.hud-clip {
+  border-radius: 26px;
+}
+
+.hud-clip-sm {
+  border-radius: 14px;
+}
+
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(20, 28, 46, 0.38) 45%,
+    rgba(10, 16, 28, 0.5) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(18, 26, 44, 0.42) 100%
+  );
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Soft ambient aurora blobs behind Liquid Glass so transparency truly glows */
+@keyframes liquidOrbA {
+  0%, 100% { transform: translate3d(-4%, -3%, 0) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) scale(1.12); }
+}
+
+@keyframes liquidOrbB {
+  0%, 100% { transform: translate3d(4%, 2%, 0) scale(1.06); }
+  50% { transform: translate3d(-7%, -5%, 0) scale(0.95); }
+}
+
+@keyframes liquidOrbC {
+  0%, 100% { transform: translate3d(0%, 4%, 0) scale(1); }
+  50% { transform: translate3d(6%, -7%, 0) scale(1.14); }
+}
+
+.liquid-orb-a { animation: liquidOrbA 18s ease-in-out infinite; }
+.liquid-orb-b { animation: liquidOrbB 22s ease-in-out infinite; }
+.liquid-orb-c { animation: liquidOrbC 20s ease-in-out infinite; }
+
+/* Ultra-subtle optical scanlines (softened for glass clarity) */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(255, 255, 255, 0.012) 4px
+  );
+}
+
+/* Soft radial vignette */
+.hud-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    rgba(4, 7, 14, 0.36) 82%,
+    rgba(4, 7, 14, 0.72) 100%
+  );
+}
+
+/* Soft chromatic glitch text */
+.glitch-active {
+  text-shadow:
+    -1.5px 0 rgba(255, 79, 163, 0.55),
+    1.5px 0 rgba(56, 232, 255, 0.62),
+    0 0 28px var(--accent-primary-glow);
+}
+
+/* Magnetic CTA animated soft rim beam */
+.beam-border {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.beam-border::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 250deg,
+    rgba(56, 232, 255, 0.9) 295deg,
+    rgba(255, 255, 255, 0.95) 315deg,
+    rgba(255, 79, 163, 0.85) 340deg,
+    transparent 360deg
+  );
+  animation: beamSpin 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.beam-border:hover::before,
+.beam-border:focus-visible::before {
+  opacity: 1;
+}
+
+@keyframes beamSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Volumetric background light shafts (softer) */
+@keyframes lightShaft {
+  0%, 100% {
+    opacity: 0.2;
+    transform: rotate(-16deg) translateX(-3%);
+  }
+  50% {
+    opacity: 0.34;
+    transform: rotate(-11deg) translateX(3%);
+  }
+}
+
+.volumetric-beam {
+  animation: lightShaft 13s ease-in-out infinite;
+}
+
+/* Thin glassy scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 232, 255, 0.48);
+}
+
+/* Overdrive pulse ring */
+@keyframes overdrivePulse {
+  0%, 100% {
+    box-shadow: inset 0 0 70px rgba(255, 79, 163, 0.14);
+  }
+  50% {
+    box-shadow: inset 0 0 120px rgba(56, 232, 255, 0.18);
+  }
+}
+
+[data-overdrive="true"] .overdrive-frame {
+  animation: overdrivePulse 2.8s ease-in-out infinite;
+}
+
+/* Full reduced-motion & reduced-transparency accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(14, 20, 34, 0.94) !important;
+  }
+}
