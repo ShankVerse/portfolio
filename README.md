@@ -1,34 +1,42 @@
 # SHANKVERSE: Game Developer Portfolio
 
-The personal portfolio of **Muppa Shashank**, an aspiring game developer and B.Tech CSE student at BVRIT Narsapur, Hyderabad. It is designed as a digital player profile, with a character bio, a mission log of projects and a loadout of skills.
+The personal portfolio of **Muppa Shashank**, an indie game developer (Unity & C#) and 2nd-year B.Tech CSE student at BVRIT Narsapur, Hyderabad. It is designed as a digital player profile, with a character bio, a mission log of projects, and a loadout of skills.
 
 **[View the live site](https://shankverse.github.io/portfolio/)**
 
-Built with plain HTML, CSS and JavaScript. No frameworks, no build step.
+Built with plain HTML, CSS, and JavaScript. No frameworks, no build step.
 
 ## Sections
 
 | Section | What it shows |
 | --- | --- |
 | Home | Player profile intro with a city skyline backdrop |
-| About | Education, college and focus |
-| Projects | Games built so far, with download and source links |
-| Skills | HTML, CSS, JavaScript, C# and Unity |
-| Contact | Email, GitHub and LinkedIn |
+| About | Education, college, and focus |
+| Projects | Featured games with live demo, download, and source links |
+| Skills | HTML, CSS, JavaScript, C#, and Unity |
+| Contact | Email, GitHub, and LinkedIn |
 
 ## Features
 
 - Responsive layout with a mobile menu
-- Scroll-reveal animations and active navigation highlighting, using `IntersectionObserver`
+- Scroll-reveal animations and active navigation highlighting using `IntersectionObserver`
 - 3D tilt cards and a cursor glow on devices with a mouse
 - Game-style artwork drawn entirely in CSS, with no image files
 - Support for the `prefers-reduced-motion` setting
 
-## Featured project
+## Projects
 
-**Flappy Fly** is a 2D endless arcade flyer made with Unity 6 and C#, for Windows and Android. It has custom flap physics, procedural obstacle spawning and saved high scores.
+### Unity Games (C#)
 
-[Download v1.1](https://github.com/ShankVerse/FLAPPY_FLY-game/releases/tag/v1.1) · [Source code](https://github.com/ShankVerse/FLAPPY_FLY-game)
+- **[Flappy Fly — Sky Edition](https://github.com/ShankVerse/FLAPPY_FLY-game)** — 2D endless arcade flyer built in Unity 6 & C# with Liquid Glass UI, dynamic parallax skies, and automated WebGL, Android, and Windows builds.
+  [Play Online](https://flappy-fly-sooty.vercel.app) · [Latest Release](https://github.com/ShankVerse/FLAPPY_FLY-game/releases/latest) · [Source Code](https://github.com/ShankVerse/FLAPPY_FLY-game)
+
+### Full-Stack Web Games
+
+- **[Prism Rush](https://github.com/ShankVerse/prism-rush)** — Reflex & combo arcade game built with React, Vite, Express, SQLite, and Vercel (7 modes, leaderboards, duels, PWA/desktop/Android packaging).
+  [Play Online](https://prism-rush-alpha.vercel.app) · [Source Code](https://github.com/ShankVerse/prism-rush)
+- **[RIVALRY: The Campus Wars](https://github.com/ShankVerse/rivalry-campus-wars)** — 1st Prize at st.HACKATHON 2026 (Student Tribe, Hyderabad). Campus territory war game built in a team of two with [Bhavya Sri](https://github.com/bhavya1101-cse).
+  [Play Online](https://rivalry-campus-wars-hqng.vercel.app) · [Upstream Repo](https://github.com/bhavya1101-cse/rivalry-campus-wars)
 
 ## Run locally
 
